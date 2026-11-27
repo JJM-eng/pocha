@@ -20,20 +20,20 @@
   })();
 </script>
 <style>
-  html,body{margin:0;height:100%;background:#120f20;overflow:hidden;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
+  html,body{margin:0;height:100%;background:#0a0810;overflow:hidden;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
   #wrap{position:relative;width:100%;height:100%;max-width:520px;margin:0 auto}
   canvas{display:block;width:100%;height:100%}
   .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,6,16,.8);z-index:5}
   .ov.hide{display:none}
-  .box{background:linear-gradient(#2b2350,#1c1736);border:2px solid #ffd447;border-radius:20px;padding:22px 18px;width:84%;max-width:420px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  .box{background:#16121c;border:4px solid #8a6a2a;outline:4px solid #0c0a10;border-radius:0;image-rendering:pixelated;padding:22px 18px;width:84%;max-width:420px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
   .box h1{margin:0 0 4px;font-size:30px;color:#ffd447;letter-spacing:-1px;text-shadow:0 3px 0 #7a4a00}
   .box h2{margin:0 0 8px;font-size:22px;color:#ffd447}
   .box p{margin:6px 0;color:#d4ccf5;font-size:14px;line-height:1.55}
-  .btn{display:block;width:100%;margin-top:10px;padding:14px;border:0;border-radius:14px;font-size:18px;font-weight:900;font-family:inherit;background:linear-gradient(#ffe27a,#f5b82e);color:#3a2600;box-shadow:0 4px 0 #a86f00}
+  .btn{display:block;width:100%;margin-top:10px;padding:14px;border:0;border-radius:0;font-size:18px;font-weight:900;font-family:inherit;background:linear-gradient(#ffe27a,#f5b82e);color:#3a2600;box-shadow:0 4px 0 #a86f00}
   .btn.sub{background:linear-gradient(#6a7cff,#4456d8);color:#fff;box-shadow:0 4px 0 #26318a;font-size:16px}
   .btn.gray{background:#3a3560;color:#cfc8f0;box-shadow:0 4px 0 #221e3c;font-size:15px}
   .perks{display:flex;flex-direction:column;gap:9px;margin-top:10px}
-  .perk{background:#352d63;border:2px solid #6a5bb8;border-radius:14px;padding:11px 12px;text-align:left;font-family:inherit;color:#fff}
+  .perk{background:#231c2c;border:3px solid #8a6a2a;border-radius:0;padding:11px 12px;text-align:left;font-family:inherit;color:#fff}
   .perk b{display:block;font-size:16px;color:#ffd447;margin-bottom:3px}.perk span{font-size:13px;color:#d4ccf5}
   .how{text-align:left;font-size:13px;color:#d4ccf5;background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;margin:10px 0;line-height:1.6}
   #toast{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:rgba(20,16,40,.92);border:1px solid #ffd447;border-radius:12px;padding:9px 14px;font-size:14px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
@@ -68,18 +68,18 @@
   function toast(t, ms = 1600){ const e = $('toast'); e.innerHTML = t; e.style.opacity = 1; clearTimeout(toast.h); toast.h = setTimeout(() => e.style.opacity = 0, ms); }
 
   // ---------------- art ----------------
-  const IMG = {}; function img(n){ if (!IMG[n]){ const i = new Image(); i.src = 'art/' + n + '.webp'; IMG[n] = i; } return IMG[n]; }
+  const IMG = {}; function img(n){ if (!IMG[n]){ const i = new Image(); i.src = 'px/' + n + '.png'; IMG[n] = i; } return IMG[n]; }
   const ok = i => i && i.complete && i.naturalWidth > 0;
 
   // ---------------- data ----------------
   const RAR = [ { n: '일반', c: '#d8d8e8', slots: 1, m: 1 }, { n: '희귀', c: '#4fa8ff', slots: 2, m: 1.45 }, { n: '영웅', c: '#c26bff', slots: 3, m: 2.1 }, { n: '전설', c: '#ffc23a', slots: 4, m: 3.1 } ];
   // class lines: 3 evolution stages each
   const CLS = {
-    sword: { n: '검사', ic: '⚔️', col: '#ff7a5a', dmg: 15, rate: 1.0, range: 120, kind: 'melee', pas: 'splash', st: [['sword1', '견습 검사'], ['sword3', '기사'], ['sword4', '검성']] },
-    spear: { n: '창병', ic: '🔱', col: '#5ad0ff', dmg: 13, rate: 0.9, range: 165, kind: 'melee', pas: 'pierce', st: [['spear1', '창병'], ['axe2', '도끼 전사'], ['dk4', '흑기사']] },
-    bow:   { n: '궁수', ic: '🏹', col: '#7ee07a', dmg: 8, rate: 1.6, range: 290, kind: 'arrow', pas: 'multi', st: [['bow1', '견습 궁수'], ['bow3', '레인저'], ['arch5', '대궁수']] },
-    mage:  { n: '마법사', ic: '🔮', col: '#c58bff', dmg: 11, rate: 0.8, range: 240, kind: 'magic', pas: 'burn', st: [['mage1', '견습 마법사'], ['fire3', '화염술사'], ['star5', '대마법사']] },
-    thief: { n: '도적', ic: '🗡️', col: '#ffd447', dmg: 10, rate: 1.5, range: 130, kind: 'melee', pas: 'crit', st: [['thief1', '도적'], ['ninja3', '닌자'], ['reaper5', '사신']] },
+    sword: { n: '검사', ic: '⚔️', col: '#ff7a5a', dmg: 15, rate: 1.0, range: 120, kind: 'melee', pas: 'splash', st: [['u0', '견습 검사'], ['u1', '기사'], ['u2', '검성']] },
+    spear: { n: '창병', ic: '🔱', col: '#5ad0ff', dmg: 13, rate: 0.9, range: 165, kind: 'melee', pas: 'pierce', st: [['u3', '창병'], ['u4', '도끼 전사'], ['u5', '흑기사']] },
+    bow:   { n: '궁수', ic: '🏹', col: '#7ee07a', dmg: 8, rate: 1.6, range: 290, kind: 'arrow', pas: 'multi', st: [['u6', '견습 궁수'], ['u7', '레인저'], ['u8', '황금 궁수']] },
+    mage:  { n: '마법사', ic: '🔮', col: '#c58bff', dmg: 11, rate: 0.8, range: 240, kind: 'magic', pas: 'burn', st: [['u9', '견습 마법사'], ['u10', '화염술사'], ['u11', '대마법사']] },
+    thief: { n: '도적', ic: '🗡️', col: '#ffd447', dmg: 10, rate: 1.5, range: 130, kind: 'melee', pas: 'crit', st: [['u12', '도적'], ['u13', '닌자'], ['u14', '사신']] },
   };
   const CK = Object.keys(CLS);
   const TR = {
@@ -102,8 +102,10 @@
   const SYMI = { wild: '★', coin: '💰', skull: '💀' };
   const LINES3 = [ [[0,0],[1,0],[2,0]], [[0,1],[1,1],[2,1]], [[0,2],[1,2],[2,2]], [[0,0],[1,1],[2,2]], [[0,2],[1,1],[2,0]] ];
   const LINESV = [ [[0,0],[1,1],[2,0]], [[0,2],[1,1],[2,2]] ];
-  const MOBS = ['slime', 'goblin', 'mushroom', 'wolf', 'skeleton', 'imp', 'scorpion', 'mummy', 'icebat', 'lavaslime', 'yeti', 'darkknight'];
-  const BOSSES = { 10: 'kingslime', 15: 'treant', 20: 'demonlord' };
+  const MOBS = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11'];
+  const FAST = { m3: 1, m8: 1 }, FLIP = { m1: 1, m3: 1, m4: 1, m5: 1, m6: 1, m7: 1, m11: 1 };
+  const ICON = { sword: 'i4', spear: 'i5', bow: 'i6', mage: 'i7', thief: 'i8', wild: 'i0', coin: 'i1', skull: 'i2' };
+  const BOSSES = { 10: 'm12', 15: 'm15', 20: 'm14' };
   const PERKS = [
     { id: 'cheap', n: '단골 할인', d: '스핀 비용 -25%' },
     { id: 'wild', n: '행운의 별', d: '★ 와일드가 2배 자주 나와요' },
@@ -247,7 +249,7 @@
     const w = G.wave, hpB = 26 * Math.pow(1.21, w - 1);
     if (G.boss && !G.bossOut){ G.bossOut = true; G.mobs.push({ k: G.boss, x: W + 40, y: LANE_Y, hp: hpB * 30, max: hpB * 30, sp: 24, boss: true, slow: 0, burn: 0, bd: 0, f: 0 }); return; }
     const k = MOBS[clamp(Math.floor((w - 1) / 2) + ri(3) - 1, 0, MOBS.length - 1)];
-    const fast = k === 'wolf' || k === 'icebat';
+    const fast = !!FAST[k];
     G.mobs.push({ k, x: W + 20, y: LANE_Y + rnd(-34, 34), hp: hpB * (fast ? 0.7 : 1), max: hpB * (fast ? 0.7 : 1), sp: (fast ? 70 : 44) + w * 0.8, slow: 0, burn: 0, bd: 0, f: rnd(0, 4) });
   }
   function waveDone(){
@@ -360,21 +362,19 @@
   function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function text(s, x, y, size, c, align = 'center', w = 800){ ctx.font = `${w} ${size}px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif`; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.lineWidth = Math.max(2, size / 5); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText(s, x, y); ctx.fillStyle = c; ctx.fillText(s, x, y); }
   function draw(){
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#120f20'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0a0810'; ctx.fillRect(0, 0, cv.width, cv.height);
     const sh = G && G.shake > 0 ? G.shake * 18 : 0;
-    ctx.setTransform(SC, 0, 0, SC, OX + rnd(-sh, sh) * SC, OY + rnd(-sh, sh) * SC);
+    ctx.setTransform(SC, 0, 0, SC, OX + rnd(-sh, sh) * SC, OY + rnd(-sh, sh) * SC); ctx.imageSmoothingEnabled = false;
     // field
-    const bg = img('bg_field'); if (ok(bg)) ctx.drawImage(bg, 0, 330, 540, 222, 0, 60, W, 222); else { ctx.fillStyle = '#2e5a3a'; ctx.fillRect(0, 60, W, 222); }
-    ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(0, 60, W, 222);
-    ctx.fillStyle = 'rgba(150,110,70,.55)'; rr(0, LANE_Y - 52, W, 104, 30); ctx.fill();
+    const bg = img('bg'); if (ok(bg)) ctx.drawImage(bg, 0, 44, 300, 123, 0, 60, W, 222); else { ctx.fillStyle = '#2a2430'; ctx.fillRect(0, 60, W, 222); }
+    ctx.fillStyle = 'rgba(10,6,16,.25)'; ctx.fillRect(0, 60, W, 222);
     // castle
-    ctx.fillStyle = '#6b6f8a'; ctx.fillRect(0, LANE_Y - 70, CASTLE_X, 140); ctx.fillStyle = '#4a4e66'; for (let i = 0; i < 4; i++) ctx.fillRect(i * 9, LANE_Y - 82, 6, 12);
-    ctx.fillStyle = '#ffd447'; ctx.fillRect(10, LANE_Y - 110, 2, 30); ctx.fillStyle = '#ff5a5a'; ctx.beginPath(); ctx.moveTo(12, LANE_Y - 110); ctx.lineTo(28, LANE_Y - 104); ctx.lineTo(12, LANE_Y - 98); ctx.fill();
+    { const t = img('i10'); if (ok(t)) ctx.drawImage(t, -8, LANE_Y - 96, t.width * 3, t.height * 3); }
     // mobs
     for (const m of G.mobs.slice().sort((a, b) => a.y - b.y)) drawMob(m);
     // board background
-    ctx.fillStyle = '#1d1838'; rr(8, BY - 8, W - 16, BROWS * BCH + 16, 16); ctx.fill();
-    for (let i = 0; i < BCOLS * BROWS; i++){ const [x, y] = boardXY(i); ctx.fillStyle = 'rgba(255,255,255,.05)'; rr(x - BCW / 2 + 3, y - BCH / 2 + 3, BCW - 6, BCH - 6, 10); ctx.fill(); }
+    ctx.fillStyle = '#16121c'; ctx.fillRect(8, BY - 8, W - 16, BROWS * BCH + 16); ctx.strokeStyle = '#3a2c1c'; ctx.lineWidth = 4; ctx.strokeRect(8, BY - 8, W - 16, BROWS * BCH + 16);
+    for (let i = 0; i < BCOLS * BROWS; i++){ const [x, y] = boardXY(i); ctx.fillStyle = (i + Math.floor(i / BCOLS)) % 2 ? '#1e1826' : '#231c2c'; ctx.fillRect(x - BCW / 2 + 2, y - BCH / 2 + 2, BCW - 4, BCH - 4); }
     // synergy strip
     const sy = synergy(); let sx = 14; CK.forEach(k => { const n = sy[k] || 0, tier = n >= 4 ? 2 : n >= 2 ? 1 : 0; ctx.globalAlpha = n ? 1 : 0.35; ctx.fillStyle = tier ? CLS[k].col : '#2a2450'; rr(sx, BY + BROWS * BCH + 14, 98, 26, 13); ctx.fill(); text(`${CLS[k].ic}${CLS[k].n} ${n}/${n >= 2 ? 4 : 2}`, sx + 49, BY + BROWS * BCH + 27, 12, tier ? '#1a1030' : '#cfc8f0', 'center', 800); ctx.globalAlpha = 1; sx += 104; });
     // units
@@ -396,9 +396,9 @@
   }
   function drawMob(m){
     const dead = m.hp <= 0; ctx.save(); ctx.globalAlpha = dead ? Math.max(0, (m.dieT || 0) / 0.35) : 1;
-    const fr = Math.floor(m.f) % 4, im = img(`mwalk${fr}_${m.k}`); const h = m.boss ? 120 : 58, w = ok(im) ? im.naturalWidth / im.naturalHeight * h : h;
+    const im = img(m.k), K = m.boss ? 1.5 : 1.5, h = ok(im) ? im.naturalHeight * K : 50, w = ok(im) ? im.naturalWidth * K : 50, step = (Math.floor(m.f) % 2) * 2;
     ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(m.x, m.y + 4, w * 0.35, 6, 0, 0, 6.28); ctx.fill();
-    if (ok(im)){ if (m.hit > 0) ctx.filter = 'brightness(2.2)'; else if (m.slow > 0) ctx.filter = 'hue-rotate(170deg) saturate(1.4)'; ctx.drawImage(im, m.x - w / 2, m.y - h + 6, w, h); ctx.filter = 'none'; }
+    if (ok(im)){ if (m.hit > 0) ctx.filter = 'brightness(2.2)'; else if (m.slow > 0) ctx.filter = 'hue-rotate(170deg) saturate(1.4)'; ctx.save(); ctx.translate(m.x, m.y + 6 - step); if (FLIP[m.k]) ctx.scale(-1, 1); ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore(); ctx.filter = 'none'; }
     else { ctx.fillStyle = '#7ad07a'; ctx.beginPath(); ctx.arc(m.x, m.y - 18, 18, 0, 6.28); ctx.fill(); }
     if (m.burn > 0){ ctx.fillStyle = 'rgba(255,120,40,.8)'; ctx.beginPath(); ctx.arc(m.x + rnd(-8, 8), m.y - h * 0.5 + rnd(-8, 8), 4, 0, 6.28); ctx.fill(); }
     if (!dead){ const bw = m.boss ? 90 : 40; ctx.fillStyle = '#000a'; ctx.fillRect(m.x - bw / 2, m.y - h, bw, 6); ctx.fillStyle = m.boss ? '#ff4a6a' : '#7ae07a'; ctx.fillRect(m.x - bw / 2, m.y - h, bw * Math.max(0, m.hp / m.max), 6); }
@@ -406,11 +406,11 @@
   }
   function drawUnit(u, x, y, sc = 1){
     const R = RAR[u.r], C = CLS[u.cls], name = C.st[u.st][0], pop = u.pop || 1, at = u.atk > 0;
-    const im = img((at ? 'ua_' : 'u_') + name); const h = (50 + u.st * 6) * sc * (1 + (pop - 1) * 0.25), w = ok(im) ? im.naturalWidth / im.naturalHeight * h : h;
+    const im = img(name); const K = 1.5 * sc * (1 + (pop - 1) * 0.25), h = ok(im) ? im.naturalHeight * K : 50, w = ok(im) ? im.naturalWidth * K : 40, lunge = at ? Math.sin((0.35 - u.atk) / 0.35 * Math.PI) * 6 : 0;
     ctx.save(); ctx.translate(x, y + 26);
     ctx.strokeStyle = R.c; ctx.lineWidth = 2.5; ctx.shadowColor = R.c; ctx.shadowBlur = u.r >= 2 ? 10 + 4 * Math.sin(G.t * 4) : 3; ctx.beginPath(); ctx.ellipse(0, -4, 22, 7, 0, 0, 6.28); ctx.stroke(); ctx.shadowBlur = 0;
     const bob = Math.sin(G.t * 3 + x) * 1.5;
-    if (ok(im)){ ctx.save(); if (at && u.face > 0) ctx.scale(-1, 1); ctx.drawImage(im, -w / 2, -h - 4 + bob, w, h); ctx.restore(); }
+    if (ok(im)){ ctx.save(); if (u.face < 0) ctx.scale(-1, 1); ctx.drawImage(im, -w / 2 + lunge, -h - 4 + Math.round(bob), w, h); ctx.restore(); }
     else { ctx.fillStyle = C.col; ctx.beginPath(); ctx.arc(0, -24, 18, 0, 6.28); ctx.fill(); }
     // level pips + rarity
     for (let i = 0; i < u.lv; i++){ ctx.fillStyle = i < 2 * (u.st + 1) - (u.st ? 0 : 1) ? '#ffd447' : '#ffd447'; ctx.beginPath(); ctx.arc(-14 + i * 7, -h - 10, 2.6, 0, 6.28); ctx.fill(); }
@@ -418,29 +418,29 @@
     ctx.restore();
   }
   function drawHud(){
-    ctx.fillStyle = '#16122c'; ctx.fillRect(0, 0, W, 60);
+    ctx.fillStyle = '#0e0b12'; ctx.fillRect(0, 0, W, 60); ctx.fillStyle = '#3a2c1c'; ctx.fillRect(0, 56, W, 4);
     text(`🌊 ${G.wave}/20`, 18, 30, 19, '#fff', 'left');
-    text(`❤️ ${G.hp}/${G.maxHp}`, 140, 30, 18, G.hp <= 5 ? '#ff6a6a' : '#ffb0b0', 'left');
-    text(`💰 ${G.gold.toLocaleString()}`, W - 64, 30, 20, '#ffd447', 'right');
+    { const h2 = img('i3'), c2 = img('i1'); if (ok(h2)) ctx.drawImage(h2, 136, 18, h2.width * 24 / h2.height, 24); if (ok(c2)) ctx.drawImage(c2, W - 150, 18, c2.width * 24 / c2.height, 24); }
+    text(`${G.hp}/${G.maxHp}`, 166, 30, 18, G.hp <= 5 ? '#ff6a6a' : '#ffb0b0', 'left');
+    text(`${G.gold.toLocaleString()}`, W - 64, 30, 20, '#ffd447', 'right');
     // mute
     text(SV.mute ? '🔇' : '🔊', W - 26, 30, 20, '#fff');
     if (G.phase === 'prep' && !G.over){ ctx.fillStyle = 'rgba(0,0,0,.55)'; rr(W / 2 - 130, 72, 260, 40, 20); ctx.fill(); text(`다음 웨이브 ${Math.ceil(G.prepT)}초 · 탭해서 바로 시작`, W / 2, 92, 14, '#ffd447'); }
   }
   function drawSlot(){
     const fx = SX - 18, fy = SY - 22, fw = SCW * 3 + 36, fh = SCH * 3 + 44;
-    const g = ctx.createLinearGradient(0, fy, 0, fy + fh); g.addColorStop(0, '#ffd447'); g.addColorStop(1, '#c47a00'); ctx.fillStyle = g; rr(fx, fy, fw, fh, 20); ctx.fill();
-    ctx.fillStyle = '#2a1d10'; rr(fx + 8, fy + 8, fw - 16, fh - 16, 14); ctx.fill();
-    text('🎰 SLOT', fx + fw / 2, fy + 2, 13, '#2a1d10');
+    const g = ctx.createLinearGradient(0, fy, 0, fy + fh); g.addColorStop(0, '#8a6a2a'); g.addColorStop(1, '#4a3418'); ctx.fillStyle = '#0c0a10'; ctx.fillRect(fx - 4, fy - 4, fw + 8, fh + 8); ctx.fillStyle = g; ctx.fillRect(fx, fy, fw, fh);
+    ctx.fillStyle = '#0e0b12'; ctx.fillRect(fx + 8, fy + 8, fw - 16, fh - 16); ctx.fillStyle = '#c9a227'; for (const [a, b] of [[fx + 2, fy + 2], [fx + fw - 8, fy + 2], [fx + 2, fy + fh - 8], [fx + fw - 8, fy + fh - 8]]) ctx.fillRect(a, b, 6, 6);
+    text('SLOT', fx + fw / 2, fy + 2, 13, '#ffe08a');
     for (let c = 0; c < 3; c++){
       const stopped = !G.spinning || G.cascadeT > 0 || G.spinT >= G.spinStop[c];
       for (let r = 0; r < 3; r++){
         const x = SX + c * SCW, y = SY + r * SCH;
-        ctx.fillStyle = '#fbf3df'; rr(x + 4, y + 4, SCW - 8, SCH - 8, 10); ctx.fill();
+        ctx.fillStyle = '#1c1722'; ctx.fillRect(x + 4, y + 4, SCW - 8, SCH - 8); ctx.fillStyle = '#2a2332'; ctx.fillRect(x + 4, y + 4, SCW - 8, 4);
         let k = stopped ? (G.spinning && G.cascadeT <= 0 ? G.newReels[c][r] : G.reels[c][r]) : SYM[ri(SYM.length)].k;
         if (G.spinning && G.cascadeT > 0) k = G.reels[c][r];
         const yy = y + SCH / 2 + (stopped ? 0 : rnd(-10, 10));
-        if (CK.includes(k)){ const im = img('u_' + CLS[k].st[0][0]); if (ok(im)){ const h = SCH - 14, w = im.naturalWidth / im.naturalHeight * h; ctx.drawImage(im, x + SCW / 2 - w / 2, yy - h / 2, w, h); } text(CLS[k].ic, x + SCW - 18, y + 18, 13, '#fff'); }
-        else text(SYMI[k], x + SCW / 2, yy, k === 'wild' ? 40 : 34, k === 'wild' ? '#ffb000' : '#fff');
+        { const im = img(ICON[k]); if (ok(im)){ const w = im.naturalWidth * 2, h = im.naturalHeight * 2; ctx.drawImage(im, Math.round(x + SCW / 2 - w / 2), Math.round(yy - h / 2), w, h); } }
       }
     }
     if (G.hlT > 0 && G.hl.length){ ctx.strokeStyle = `rgba(255,80,80,${0.5 + 0.5 * Math.sin(G.t * 16)})`; ctx.lineWidth = 4; for (const [c, r] of G.hl){ rr(SX + c * SCW + 3, SY + r * SCH + 3, SCW - 6, SCH - 6, 10); ctx.stroke(); } }
@@ -455,8 +455,8 @@
     if (G.drag){ ctx.fillStyle = 'rgba(255,80,80,.25)'; rr(18, 728, 90, 50, 14); ctx.fill(); text('🗑 판매', 63, 753, 14, '#ffb0b0'); }
   }
   function drawBench(){
-    ctx.fillStyle = '#1d1838'; rr(8, QY - 22, W - 16, QCH + 30, 14); ctx.fill(); text('대기석 · 끌어서 배치/합성', 20, QY - 9, 11, '#8a82b8', 'left', 700);
-    for (let i = 0; i < 6; i++){ const [x, y] = benchXY(i); ctx.fillStyle = 'rgba(255,255,255,.05)'; rr(x - QCW / 2 + 3, y - QCH / 2 + 6, QCW - 6, QCH - 6, 10); ctx.fill(); const u = G.bench[i]; if (u && u !== (G.drag && G.drag.u)) drawUnit(u, x, y + 2, 0.9); }
+    ctx.fillStyle = '#16121c'; ctx.fillRect(8, QY - 22, W - 16, QCH + 30); ctx.strokeStyle = '#3a2c1c'; ctx.lineWidth = 4; ctx.strokeRect(8, QY - 22, W - 16, QCH + 30); text('대기석 · 끌어서 배치/합성', 20, QY - 9, 11, '#8a82b8', 'left', 700);
+    for (let i = 0; i < 6; i++){ const [x, y] = benchXY(i); ctx.fillStyle = '#211b29'; ctx.fillRect(x - QCW / 2 + 3, y - QCH / 2 + 6, QCW - 6, QCH - 6); const u = G.bench[i]; if (u && u !== (G.drag && G.drag.u)) drawUnit(u, x, y + 2, 0.9); }
   }
   function drawInfo(u){
     const S = stats(u), C = CLS[u.cls], R = RAR[u.r];
@@ -523,7 +523,7 @@
   $('rankBtn').onclick = $('oRank').onclick = () => window.Rank && window.Rank.open();
   addEventListener('osdk-pause', () => { running = false; }); addEventListener('osdk-resume', () => { if (G && !G.over && $('perkOv').classList.contains('hide') && $('home').classList.contains('hide')) { running = true; last = performance.now(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else if (G && !G.over && $('perkOv').classList.contains('hide') && $('home').classList.contains('hide')){ running = true; last = performance.now(); } });
-  ['bg_field', ...MOBS.map(k => 'mwalk0_' + k)].forEach(img); CK.forEach(k => CLS[k].st.forEach(s => { img('u_' + s[0]); img('ua_' + s[0]); }));
+  ['bg', 'i0', 'i1', 'i2', 'i3', 'i10', ...MOBS, 'm12', 'm14', 'm15', ...Object.values(ICON)].forEach(img); CK.forEach(k => CLS[k].st.forEach(s => img(s[0])));
   resize(); newGame(); home(); requestAnimationFrame(loop);
   window.__G = () => G;
 })();
