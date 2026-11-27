@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>운빨 수호대: 랜덤 디펜스</title>
 <script src="../pns.js" data-game="td"></script>
+<script src="../rank.js" data-game="td" data-ver="1" data-keys="luckdef_v1" data-unit="웨이브"></script>
 <script type="module">
   window.__osdk = (async () => {
     try {
@@ -344,7 +345,7 @@
   // ---------- state ----------
   let G;
   function newGame(kind = 'normal'){
-    G = { kind, pt: { silver: 120, cost: 20, grid: Array(18).fill(null), think: 1.5 }, bossP: null, dead: [], shake: 0, t: 0, wave: 0, waveT: 3, spawnLeft: 0, spawnT: 0, silver: 120 + TL('purse') * 25, cost: Math.max(10, 20 - TL('bell')), luck: TL('clover') ? Math.floor(TL('clover') / 2) + 1 : 0, hpm: MODES[M.mode].hp, mode: M.mode, up: [0, 0, 0, 0], panel: null, mis: [0, 0, 0], speed: 1, flash: 0, flashC: '255,255,255', grid: Array(COLS * ROWS).fill(null),
+    G = { st: Date.now(), kind, pt: { silver: 120, cost: 20, grid: Array(18).fill(null), think: 1.5 }, bossP: null, dead: [], shake: 0, t: 0, wave: 0, waveT: 3, spawnLeft: 0, spawnT: 0, silver: 120 + TL('purse') * 25, cost: Math.max(10, 20 - TL('bell')), luck: TL('clover') ? Math.floor(TL('clover') / 2) + 1 : 0, hpm: MODES[M.mode].hp, mode: M.mode, up: [0, 0, 0, 0], panel: null, mis: [0, 0, 0], speed: 1, flash: 0, flashC: '255,255,255', grid: Array(COLS * ROWS).fill(null),
           mobs: [], shots: [], fx: [], texts: [], over: false, kills: 0, bossAlive: null, drag: null, sel: -1 };
   }
   const CAP = 100;
@@ -529,6 +530,7 @@
       document.getElementById('ovS').innerHTML = hunt ? `처치한 몬스터 <b>${G.kills}</b>마리<br>최고 ${M.hb || 0}마리` : `처치한 보스 <b>${sc}</b>마리<br>최고 ${M.rb || 0}마리`;
       document.getElementById('ovR').innerHTML = `🪙 +${gold}` + (gem ? ` &nbsp; 💎 +${gem}` : '') + (G.chestTxt || ''); adDoubleBtn(gold, gem); document.getElementById('over').classList.remove('hide'); return; }
     G.over = true; giveChest(G.wave); const rw = MODES[G.mode].rw, gold = Math.floor((G.wave * 12 + Math.floor(G.kills / 4) + (G.bosses || 0) * 50) * rw), gem = Math.floor(G.wave / 10) * 3 * (G.mode + 1), nb = G.wave > (M.bm[G.mode] || 0);
+    if (window.Rank && G.wave > 0) window.Rank.submit(G.mode * 1000 + G.wave, { label: MODES[G.mode].n + ' ' + G.wave + '웨이브', dur: Date.now() - (G.st || Date.now()) });
     M.gold += gold; M.gem += gem; M.games++; const nc = Math.min(12, Math.floor(G.wave / 3)); const got = {}; for (let i = 0; i < nc; i++){ const u = pick(byRar(rollW([0.6, 0.3, 0.09, 0.01, 0]))); M.cards[u.id] = (M.cards[u.id] || 0) + 1; got[u.name] = (got[u.name] || 0) + 1; } G.cardTxt = nc ? `<br><span style="font-size:12px;color:#9fe8ff">🎴 카드 ${nc}장: ${Object.entries(got).map(([k, v]) => k + (v > 1 ? '×' + v : '')).join(', ')}</span>` : ''; if (nb){ M.bm[G.mode] = G.wave; if (G.mode === 0) M.best = G.wave; } qAdd('play'); qAdd('wave', G.wave, true); save();
     document.getElementById('ovT').textContent = nb ? '🏆 최고 기록!' : '패배...'; document.getElementById('ovS').innerHTML = `${G.wave} 웨이브까지 버텼어요<br>처치한 몬스터 ${G.kills}마리`;
     document.getElementById('ovR').innerHTML = `🪙 +${gold}` + (gem ? ` &nbsp; 💎 +${gem}` : '') + (G.cardTxt || '') + (G.chestTxt || ''); adDoubleBtn(gold, gem); document.getElementById('over').classList.remove('hide'); }
@@ -856,9 +858,10 @@
   function audioUI(){ $('hBgm').style.opacity = BGM.on ? 1 : 0.4; $('hSfx').style.opacity = MUTE ? 0.4 : 1; }
   BGM.on = M.bgm !== false; MUTE = M.sfx === false;
   $('hBgm').onclick = () => { BGM.on = !BGM.on; M.bgm = BGM.on; save(); if (BGM.on) BGM.kick(); else BGM.stop(); audioUI(); };
+  $('hBest').style.cursor = 'pointer'; $('hBest').onclick = () => { if (window.Rank) window.Rank.open(); };
   $('hSfx').onclick = () => { MUTE = !MUTE; M.sfx = !MUTE; save(); audioUI(); };
   function renderHome(){ dayRoll(); renderShop(); audioUI(); BGM.play('home');
-    $('hGold').textContent = M.gold.toLocaleString(); $('hGem').textContent = M.gem; $('hBest').textContent = '🏆 ' + M.best;
+    $('hGold').textContent = M.gold.toLocaleString(); $('hGem').textContent = M.gem; $('hBest').textContent = '🏆 ' + M.best + ' · 랭킹';
     const top = [...UNITS].filter(u => M.seen[u.id]).sort((a, b) => b.r - a.r || (M.lv[b.id] || 0) - (M.lv[a.id] || 0));
     const hero = top[0] || UB('drag5'), sides = top.filter(u => u !== hero).slice(0, 2); $('hHero').src = uimg(hero.id);
     $('hSideL').src = uimg((sides[0] || UB('sword1')).id); $('hSideR').src = uimg((sides[1] || UB('mage1')).id);
