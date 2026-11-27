@@ -45,7 +45,7 @@
   <div class="ov" id="home"><div class="box">
     <h1>🎰 슬롯 원정대</h1>
     <p>슬롯을 돌려 원정대를 모으고<br>마왕군 <b>20웨이브</b>를 막아내세요!</p>
-    <div class="how">🎰 왼쪽부터 같은 병사 <b>2개</b> → 소환 · <b>3개</b> → 등급 UP<br>★ 와일드: 아무 병사 + <b>등급 UP</b> · 💰 금화<br>🧬 병사를 다른 병사에 끌어다 놓으면 <b>합성</b><br>&nbsp;&nbsp;&nbsp;→ 레벨업 + 재료 능력 흡수 · Lv3·Lv5 <b>진화</b><br>🔗 같은 계열 2·4명 → <b>시너지</b></div>
+    <div class="how">🎰 왼쪽부터 같은 병사 <b>2개</b> → 소환 · <b>3개</b> → 등급 UP<br>★ 와일드: 아무 병사 + <b>등급 UP</b> · 💰 금화<br>🧬 <b>같은 계열</b> 병사끼리 겹치면 <b>합성</b><br>&nbsp;&nbsp;&nbsp;→ 레벨업 + 재료 능력 흡수 · Lv3·Lv5 <b>진화</b><br>🔗 같은 계열 2·4명 → <b>시너지</b></div>
     <p id="hBest" style="color:#ffd447;font-weight:800"></p>
     <button class="btn" id="startBtn">원정 시작</button>
     <button class="btn sub" id="rankBtn">🏆 랭킹</button>
@@ -467,7 +467,7 @@
     text(`특성 ${u.tr.length}/${slots(u)}`, x + 20, y + 92, 14, '#ffd447', 'left');
     u.tr.forEach((k, i) => text(`• ${TR[k].n} — ${TR[k].d}`, x + 26, y + 118 + i * 24, 13, '#fff', 'left', 600));
     text(u.st ? `스킬: ${SKILL[u.cls]}` : `Lv3에 진화 → 스킬 [${SKILL[u.cls]}]`, x + 20, y + h - 52, 13, CLS[u.cls].col, 'left');
-    text('다른 병사에 끌어다 놓으면 합성 · 탭하면 닫기', x + w / 2, y + h - 22, 12, '#8a82b8');
+    text('같은 계열 병사에 끌어다 놓으면 합성 · 탭하면 닫기', x + w / 2, y + h - 22, 12, '#8a82b8');
   }
 
   // ---------------- input ----------------
@@ -498,6 +498,7 @@
     const c = cellAt(x, y); if (!c || (c.a === d.from.a && c.i === d.from.i)) return;
     const t = get(c);
     if (!t){ setc(c, d.u); setc(d.from, null); return; }
+    if (t.cls !== d.u.cls){ setc(c, d.u); setc(d.from, t); toast('같은 계열끼리만 합성돼요 · 자리를 바꿨어요'); return; }
     if (t.lv >= 5){ setc(c, d.u); setc(d.from, t); toast('최대 레벨이라 자리만 바꿨어요'); return; }
     setc(d.from, null); merge(d.u, t);
   });
